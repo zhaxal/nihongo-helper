@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.local
+# Personal details — never commit.
+profile.md
+
+# App-managed state: prepared answers, role notes, saved interviews.
+data/
+.worktrees/
+.superpowers/
+.impeccable/

@@ -1,0 +1,36 @@
+{
+  "name": "nihongo-helper",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "tsx shared/partialJson.test.ts && tsx src/lib/turns.test.ts && tsx src/state/activity.test.ts && tsx server/resilient.test.ts && tsx server/store.test.ts && tsx server/phoneDraft.test.ts && tsx src/lib/phone.test.ts && tsx src/state/phoneSession.test.ts",
+    "doctor": "tsx server/doctor.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.24.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.0.5",
+    "dotenv": "^18.0.2",
+    "express": "^5.2.1",
+    "oxlint": "^1.81.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}
